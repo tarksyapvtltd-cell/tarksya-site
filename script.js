@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id);
+$("y").textContent=new Date().getFullYear();
+$("tg").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("mb").onclick=()=>{const o=$("nav").classList.toggle("open");$("mb").setAttribute("aria-expanded",o)};
+$("nav").addEventListener("click",e=>{if(e.target.tagName==="A"){$("nav").classList.remove("open");$("mb").setAttribute("aria-expanded","false")}});
+addEventListener("scroll",()=>$("hd").classList.toggle("sc",scrollY>20),{passive:true});
+const tb=document.querySelectorAll(".tabs button");tb.forEach(b=>b.onclick=()=>{tb.forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
+addEventListener("scroll",()=>$("up").classList.toggle("show",scrollY>600),{passive:true});
+const els=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+els.forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)})}else els.forEach(e=>e.classList.add("in"));
